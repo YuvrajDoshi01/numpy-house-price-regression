@@ -52,8 +52,19 @@ def compute_iqr_bounds(X, k=1.5):
         ans.append([q1 - k *iqr, q3 + k*iqr])
     return tuple(np.array(ans).T)
 
-# Step 3 - clip_columns (not yet solved)
-# TODO: implement
+# Step 3 - clip_columns
+def clip_columns(X, lower, upper):
+    # TODO: Clip every entry of a feature matrix to per-column lower/upper bounds.
+    X_copy = X.copy().T
+    for row in range(len(X_copy)):
+        for col in range(len(X_copy[row])):
+            if X_copy[row][col] < lower[row]:
+                X_copy[row][col] = lower[row]
+            elif X_copy[row][col] > upper[row]:
+                X_copy[row][col] = upper[row]
+            else:
+                continue
+    return X_copy.T
 
 # Step 4 - make_ratio_feature (not yet solved)
 # TODO: implement
