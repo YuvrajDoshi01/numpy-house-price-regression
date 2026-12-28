@@ -37,8 +37,20 @@ def impute_nan_with_mean(X):
 
     return X_T.T
 
-# Step 2 - compute_iqr_bounds (not yet solved)
-# TODO: implement
+# Step 2 - compute_iqr_bounds
+def compute_iqr_bounds(X, k=1.5):
+    # TODO: Compute per-column lower/upper clip bounds using the IQR rule.
+    X_T = X.copy().T
+    ans = []
+    for row in range(len(X_T)):
+        arr = []
+        for col in range(len(X_T[row])):
+            arr.append(X_T[row][col])
+        q1 = np.percentile(arr, 25)
+        q3 = np.percentile(arr, 75)
+        iqr = q3-q1
+        ans.append([q1 - k *iqr, q3 + k*iqr])
+    return tuple(np.array(ans).T)
 
 # Step 3 - clip_columns (not yet solved)
 # TODO: implement
