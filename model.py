@@ -99,8 +99,19 @@ def one_hot_encode(labels):
 
     return np.array(arr, dtype=float)
 
-# Step 7 - fit_standardizer (not yet solved)
-# TODO: implement
+# Step 7 - fit_standardizer
+def fit_standardizer(X):
+    # TODO: Compute per-column mean and std used to standardize features...
+    X_T = X.copy().T
+    mean = [0] * len(X_T)
+    std = [0] * len(X_T)
+    for row in range(len(X_T)):
+        mean[row] = np.mean(X_T[row])
+        std[row] = np.std(X_T[row])
+    for i in range(len(std)):
+        if std[i] == 0:
+            std[i] = 1.0
+    return np.array(mean, dtype = float), np.array(std, dtype = float)
 
 # Step 8 - apply_standardizer (not yet solved)
 # TODO: implement
