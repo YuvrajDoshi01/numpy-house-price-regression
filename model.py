@@ -113,8 +113,14 @@ def fit_standardizer(X):
             std[i] = 1.0
     return np.array(mean, dtype = float), np.array(std, dtype = float)
 
-# Step 8 - apply_standardizer (not yet solved)
-# TODO: implement
+# Step 8 - apply_standardizer
+def apply_standardizer(X, mean, std):
+    # TODO: Return the scaled matrix (X - mean) / std via broadcasting.
+    X_copy = X.copy()
+    for i in range(len(X_copy)): 
+        X_copy[i] = (X_copy[i] - mean)
+        X_copy[i] /= std
+    return X_copy
 
 # Step 9 - add_bias_column (not yet solved)
 # TODO: implement
