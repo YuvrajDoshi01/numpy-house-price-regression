@@ -122,8 +122,15 @@ def apply_standardizer(X, mean, std):
         X_copy[i] /= std
     return X_copy
 
-# Step 9 - add_bias_column (not yet solved)
-# TODO: implement
+# Step 9 - add_bias_column
+def add_bias_column(X):
+    # TODO: Prepend a column of ones to a 2-D feature matrix X...
+    return np.column_stack(
+        (
+            np.ones(X.shape[0]), 
+            X
+        )
+    )
 
 # Step 10 - make_shuffled_indices (not yet solved)
 # TODO: implement
