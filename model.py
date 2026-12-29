@@ -152,8 +152,17 @@ def partition_indices(indices, train_ratio, val_ratio):
 
     return train, validation, test
 
-# Step 12 - subset_xy (not yet solved)
-# TODO: implement
+# Step 12 - subset_xy
+import numpy as np
+def subset_xy(X, y, indices):
+    # TODO: Select the rows of X and y at the given indices.
+    X_sub = []
+    y_sub = []
+
+    for i in range(len(indices)):
+        X_sub.append(X[indices[i]])
+        y_sub.append(y[indices[i]])
+    return np.array(X_sub), np.array(y_sub)
 
 # Step 13 - ols_fit (not yet solved)
 # TODO: implement
