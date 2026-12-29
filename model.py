@@ -74,8 +74,14 @@ def make_ratio_feature(numerator, denominator, eps=1e-8):
         ratio.append(numerator[i] / (denominator[i] + eps))
     return np.array(ratio)
 
-# Step 5 - append_column (not yet solved)
-# TODO: implement
+# Step 5 - append_column
+def append_column(X, col):
+    # TODO: Horizontally append one 1-D feature column onto a design matrix.
+    X_copy = X.copy().tolist()
+    for i in range(len(col)):
+        X_copy[i].append(col[i])
+    
+    return np.array(X_copy)
 
 # Step 6 - one_hot_encode (not yet solved)
 # TODO: implement
