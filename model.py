@@ -83,8 +83,21 @@ def append_column(X, col):
     
     return np.array(X_copy)
 
-# Step 6 - one_hot_encode (not yet solved)
-# TODO: implement
+# Step 6 - one_hot_encode
+def one_hot_encode(labels):
+    # TODO: Convert a 1-D array of categorical labels into a dense binary one-hot matrix.
+    hash_set = set(labels)
+    unique_labels = sorted(hash_set)
+
+    hash_map = {label: i for i, label in enumerate(unique_labels)}
+
+    arr = []
+    for label in labels:
+        row = [0.0] * len(unique_labels)
+        row[hash_map[label]] = 1.0
+        arr.append(row)
+
+    return np.array(arr, dtype=float)
 
 # Step 7 - fit_standardizer (not yet solved)
 # TODO: implement
