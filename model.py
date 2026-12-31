@@ -202,8 +202,19 @@ def root_mean_squared_error(y_true, y_pred):
     sq_errors = np.linalg.norm(errors) ** 2
     return (sq_errors / len(y_pred)) ** 0.5
 
-# Step 17 - r_squared (not yet solved)
-# TODO: implement
+# Step 17 - r_squared
+def r_squared(y_true, y_pred):
+    # TODO: Compute R^2 = 1 - SS_res/SS_tot (return 0.0 if SS_tot is 0)...
+    residuals = y_true - y_pred
+    mean = np.mean(y_true)
+    ss_tot = 0
+    ss_res = 0
+    for i in range(len(y_true)):
+        ss_tot +=((y_true[i] - mean) ** 2)
+        ss_res += ((y_true[i] - y_pred[i])) ** 2
+    if ss_tot == 0:
+        return 0.0
+    return 1 - ss_res / ss_tot
 
 # Step 18 - residual_summary (not yet solved)
 # TODO: implement
