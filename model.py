@@ -256,8 +256,23 @@ def assemble_feature_matrix(X_num, ratio_num_idx, ratio_den_idx, cat_labels=None
             X_num = append_column(X_num, encoding.T[col])
     return X_num
 
-# Step 21 - make_train_val_test (not yet solved)
-# TODO: implement
+# Step 21 - make_train_val_test
+def make_train_val_test(X, y, train_ratio, val_ratio, seed):
+    # TODO: Shuffle and materialize train/validation/test matrices from X and y...
+    N, F = X.shape
+    shuffle = make_shuffled_indices(N, seed)
+    train, validation, test = partition_indices(shuffle, train_ratio, val_ratio)
+    X_train, y_train = subset_xy(X, y, train)
+    X_test, y_test = subset_xy(X, y, test)
+    X_validation, y_validation = subset_xy(X, y, validation)
+    return {
+        'X_train' : X_train, 
+        'X_val' : X_validation, 
+        'X_test' : X_test, 
+        'y_train' : y_train, 
+        'y_test': y_test, 
+        'y_val' : y_validation
+    }
 
 # Step 22 - standardize_and_add_bias (not yet solved)
 # TODO: implement
