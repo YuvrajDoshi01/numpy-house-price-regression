@@ -216,8 +216,16 @@ def r_squared(y_true, y_pred):
         return 0.0
     return 1 - ss_res / ss_tot
 
-# Step 18 - residual_summary (not yet solved)
-# TODO: implement
+# Step 18 - residual_summary
+def residual_summary(y_true, y_pred):
+    # TODO: Return a compact dict summarizing prediction residuals...
+    res = y_true - y_pred 
+    res_abs = [i if i > 0 else -i for i in res]    
+    return {
+        'mean' : np.mean(res), 
+        'std' : np.std(res),
+        'median_abs' : np.median(res_abs)
+    }
 
 # Step 19 - prepare_cleaned_features (not yet solved)
 # TODO: implement
