@@ -244,8 +244,17 @@ def prepare_cleaned_features(X, iqr_k=1.5):
     X = clip_columns(X, bounds[0], bounds[1])
     return X
 
-# Step 20 - assemble_feature_matrix (not yet solved)
-# TODO: implement
+# Step 20 - assemble_feature_matrix
+def assemble_feature_matrix(X_num, ratio_num_idx, ratio_den_idx, cat_labels=None):
+    # TODO: build an extended feature matrix by appending a derived ratio...
+    ratio_feat = make_ratio_feature(X_num.T[ratio_num_idx], X_num.T[ratio_den_idx])
+    # print(ratio_feat)
+    X_num = append_column(X_num, ratio_feat)
+    if cat_labels is not None:
+        encoding = one_hot_encode(cat_labels)
+        for col in range(len(encoding.T)):
+            X_num = append_column(X_num, encoding.T[col])
+    return X_num
 
 # Step 21 - make_train_val_test (not yet solved)
 # TODO: implement
