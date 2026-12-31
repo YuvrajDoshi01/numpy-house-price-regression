@@ -176,8 +176,15 @@ def ols_predict(X, theta):
     # TODO: Predict continuous targets with a fitted linear model.
     return X @ theta
 
-# Step 15 - mean_absolute_error (not yet solved)
-# TODO: implement
+# Step 15 - mean_absolute_error
+import numpy as np
+def mean_absolute_error(y_true, y_pred):
+    # TODO: return the mean absolute error between targets and predictions
+    diff_arr= []
+    for i in range(len(y_true)):
+        error = y_true - y_pred
+        diff_arr.append(abs(error))
+    return np.mean(diff_arr)
 
 # Step 16 - root_mean_squared_error (not yet solved)
 # TODO: implement
