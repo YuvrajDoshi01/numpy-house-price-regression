@@ -331,8 +331,3 @@ def house_price_pipeline(X, y, ratio_num_idx, ratio_den_idx, cat_labels=None, tr
         'val_metrics': val_metrics,
     }
 
-def ols_fit(X, y):
-    y = y.reshape((-1,1))
-    w = np.linalg.inv(X.T @ X) @ (X.T @ y)
-    return w
-
