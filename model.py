@@ -274,8 +274,24 @@ def make_train_val_test(X, y, train_ratio, val_ratio, seed):
         'y_val' : y_validation
     }
 
-# Step 22 - standardize_and_add_bias (not yet solved)
-# TODO: implement
+# Step 22 - standardize_and_add_bias
+def standardize_and_add_bias(splits):
+    # TODO: Fit standardizer on train, transform all splits, prepend bias...
+    mean_splits = {}
+    std_splits = {}
+    stdiz_splits = {}
+    mean = []
+    std = []
+    fin = {}
+    for split, _ in splits.items():
+        if split == 'X_train':
+            mean, std = fit_standardizer(splits[split])
+        if split == 'X_train' or split == 'X_test' or split =='X_val':
+            stdiz_splits[split] = apply_standardizer(splits[split], mean, std)
+            fin[split]= add_bias_column(stdiz_splits[split])
+        else:
+            fin[split] = splits[split]
+    return fin, mean, std
 
 # Step 23 - evaluate_predictions (not yet solved)
 # TODO: implement
